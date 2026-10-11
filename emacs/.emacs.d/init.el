@@ -224,21 +224,28 @@ Return non-nil if successful, nil otherwise."
 (ensure-require 'erc)
 (ensure-require 'erc-services)
 
-(setopt erc-modules (cons 'sasl erc-modules))
+(setopt erc-modules (cons 'sasl (delq 'autojoin erc-modules)))
 
 (setq erc-auth-source-server-function nil
       erc-auth-source-join-function nil
-      erc-hide-list '("JOIN" "PART" "QUIT" "NICK")
+      erc-hide-list '("NICK" "353")
+      erc-lurker-hide-list '("JOIN" "PART" "QUIT")
+      erc-lurker-threshold-time 3600
       erc-track-exclude-types '("JOIN" "PART" "QUIT" "NICK" "MODE" "333" "353")
       erc-fill-function #'erc-fill-wrap)
 
-(defun start-erc ()
-  (interactive)
+(defun erc-soju (net)
+  (interactive (list (completing-read "Network: " '("libera" "oftc" "rizon"))))
   (let ((erc-sasl-mechanism 'plain)
-        (erc-sasl-user "hskim/libera")
+        (erc-sasl-user (concat (concat "hskim/" net) "@erc"))
         (erc-sasl-password (auth-source-pass-get 'secret "hskim/misc/soju")))
     (erc-tls :server "irc.dilluti0n.com" :port 6697
-             :nick "dilluti0n" :user "hskim/libera" :id 'Libera.Chat)))
+             :nick "dilluti0n" :user "hskim" :id (intern net))))
+
+(defun start-erc ()
+  (interactive)
+  (dolist (net '("libera" "oftc" "rizon"))
+    (erc-soju net)))
 
 ;;
 ;; miscellaneous
