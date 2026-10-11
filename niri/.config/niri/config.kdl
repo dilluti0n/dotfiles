@@ -8,8 +8,10 @@ binds {
     Mod+Shift+p { spawn "j4-dmenu-desktop" "-d" "bemenu -p Applications -i"; }
     Mod+c { spawn "pkill" "-HUP" "chzzkd"; }
     Mod+p { spawn "bemenu-run"; }
-    Mod+m { spawn "pass-bemenu"; }
-    Mod+e { spawn "thunar"; }
+    Mod+n { spawn "pass-bemenu"; }
+    Mod+m hotkey-overlay-title="plp" { spawn "foot" "--app-id=plp" "plp"; }
+    Mod+Shift+m hotkey-overlay-title="plp (shuffle)" { spawn "foot" "--app-id=plp" "plp" "--shuffle"; }
+    Mod+e hotkey-overlay-title="file manager" { spawn "foot" "yazi"; }
     Mod+Backslash { spawn "www-client"; }
     Mod+Shift+Backslash { spawn "edt"; }
     Print { screenshot; }

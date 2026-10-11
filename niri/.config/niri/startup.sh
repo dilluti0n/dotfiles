@@ -9,6 +9,8 @@ gpg-connect-agent updatestartuptty /bye
 /usr/libexec/xdg-desktop-portal-gtk &
 /usr/libexec/xdg-desktop-portal -r &
 
+gnome-keyring-daemon --start --components=secrets
+
 # session
 gentoo-pipewire-launcher &
 fcitx5 -d
