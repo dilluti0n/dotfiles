@@ -10,6 +10,7 @@
       split-width-threshold 130)
 
 (global-set-key (kbd "S-SPC") 'toggle-input-method)
+(setq pgtk-use-im-context-on-new-connection nil)
 
 (set-fontset-font t 'hangul
                   (font-spec :family "Noto Sans CJK KR"))
