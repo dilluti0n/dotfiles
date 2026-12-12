@@ -2,7 +2,7 @@
 # ~/.config/niri/startup.sh
 
 dbus-update-activation-environment --systemd \
-    WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
+    WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XMODIFIERS
 gpg-connect-agent updatestartuptty /bye
 
 # portal
@@ -13,7 +13,7 @@ gnome-keyring-daemon --start --components=secrets
 
 # session
 gentoo-pipewire-launcher &
-fcitx5 -d
+kime &
 mako &
 poweralertd &
 mute-led &

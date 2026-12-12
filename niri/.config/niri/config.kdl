@@ -1,5 +1,12 @@
 spawn-at-startup "~/.config/niri/startup.sh"
 
+// kime: Wayland-native apps use text-input-v3 -> kime-wayland,
+// so GTK_IM_MODULE/QT_IM_MODULE are intentionally left unset.
+// XMODIFIERS is for XWayland apps (XIM -> kime-xim).
+environment {
+    XMODIFIERS "@im=kime"
+}
+
 //prefer-no-csd
 
 binds {

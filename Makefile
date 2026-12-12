@@ -1,6 +1,6 @@
 STOW := stow
 PKGS := $(patsubst %/,%,$(wildcard */))
-GUI_DEPS := mako foot bash yt-dlp xdg emacs vim git swaylock halloy chzzkd eww
+GUI_DEPS := mako foot bash yt-dlp xdg emacs vim git swaylock halloy chzzkd eww kime
 
 all: niri
 
