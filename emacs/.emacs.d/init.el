@@ -198,7 +198,8 @@ Return non-nil if successful, nil otherwise."
 
 (setq mail-user-agent 'notmuch-user-agent
       message-mail-user-agent t
-      read-mail-command 'notmuch)
+      read-mail-command 'notmuch
+      message-user-fqdn "dilluti0n.com")
 
 (add-to-list 'load-path "/usr/share/emacs/site-lisp/notmuch")
 (require 'notmuch)
